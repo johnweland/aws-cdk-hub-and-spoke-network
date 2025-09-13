@@ -24,11 +24,12 @@ import {
 type Props = StackProps & {
   accountName: string;
   transitGatewayId: string;
-  hubAccountId: string; // ⬅️ add this
+  hubAccountId: string;
   ipam: { poolId: string; mask: number };
-  subnet: { maxAzs: number; mask: number };
+  subnet: { mask: number; maxAzs?: number };
+  availabilityZones?: string[];
   logArchiveBucketArn?: string;
-  tags?: { [key: string]: string | undefined };
+  tags?: { [key: string]: string };
 };
 
 export class SpokeVPCStack extends Stack {
@@ -55,11 +56,13 @@ export class SpokeVPCStack extends Stack {
         ipv4IpamPoolId: props.ipam.poolId,
         ipv4NetmaskLength: props.ipam.mask,
       }),
-      maxAzs: props.subnet.maxAzs,
+      ...(props.availabilityZones
+        ? { availabilityZones: props.availabilityZones }
+        : { maxAzs: props.subnet.maxAzs ?? 1 }),
       subnetConfiguration: [
         {
           name: "egress",
-          subnetType: SubnetType.PRIVATE_ISOLATED, // no NAT here; default route goes to TGW
+          subnetType: SubnetType.PRIVATE_ISOLATED,
           cidrMask: props.subnet.mask,
         },
       ],

@@ -1,0 +1,11 @@
+{
+  "stackName": "workspaces-vpc",
+  "accountName": "workspaces",
+  "hubAccountId": "###############",
+  "transitGatewayId": "tgw-xxxxxxxxxxxxxxxx",
+  "ipam": { "poolId": "ipam-pool-xxxxxxxxxxxxxxxxxxxx", "mask": 24 },
+  "subnet": {
+    "mask": 24
+  },
+  "availabilityZones": ["us-east-2a"]
+}

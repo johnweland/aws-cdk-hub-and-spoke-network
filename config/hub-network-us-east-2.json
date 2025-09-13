@@ -1,0 +1,7 @@
+{
+  "org_id": "o-xxxxxxxxxx",
+  "mgmt_account_id": "###############",
+  "ipam": { "poolId": "ipam-pool-xxxxxxxxxxxx", "mask": 27 },
+  "subnet": { "maxAzs": 1, "mask": 28 },
+  "availabilityZones": ["us-east-2a"]
+}

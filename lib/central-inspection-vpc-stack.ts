@@ -52,7 +52,8 @@ type Props = StackProps & {
   spokeCidrs?: string[];
 
   ipam: { poolId: string; mask: number };
-  subnet: { maxAzs: number; mask: number };
+  subnet: { maxAzs?: number; mask: number };
+  availabilityZones?: string[];
 
   /** Optional destination for long-term logs in your Log Archive account */
   logArchiveBucketArn?: string; // e.g. arn:aws:s3:::org-log-archive-123456789012
@@ -113,7 +114,9 @@ export class CentralInspectionVPCStack extends Stack {
         ipv4NetmaskLength: props.ipam.mask,
         defaultSubnetIpv4NetmaskLength: props.ipam.mask,
       }),
-      maxAzs: props.subnet.maxAzs,
+      ...(props.availabilityZones
+        ? { availabilityZones: props.availabilityZones }
+        : { maxAzs: props.subnet.maxAzs ?? 1 }),
       subnetConfiguration: [
         {
           name: "central-egress",
@@ -126,6 +129,7 @@ export class CentralInspectionVPCStack extends Stack {
           cidrMask: props.subnet.mask,
         },
       ],
+      restrictDefaultSecurityGroup: false,
     });
 
     // after: const vpc = new Vpc(this, "VPC", { ... });
